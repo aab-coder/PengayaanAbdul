@@ -1,47 +1,114 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Slide 18 - Tugas</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slide 18 - Tabel Responsive (Scroll Horizontal)</title>
   <style>
     * { margin:0; padding:0; box-sizing:border-box; }
-    body { font-family:'Segoe UI',sans-serif; background:#f8fafc; color:#0f172a; padding:50px; }
-    .wrap { max-width:1000px; margin:0 auto; }
-    .header { display:flex; justify-content:space-between; align-items:center; margin-bottom:30px; }
-    h1 { font-size:2.2rem; color:#1e3a8a; border-left:6px solid #facc15; padding-left:18px; }
-    .badge { background:#1e3a8a; color:white; padding:6px 16px; border-radius:999px; font-size:0.85rem; font-weight:600; }
-    .grid { display:grid; grid-template-columns:1fr 1fr; gap:25px; margin-top:20px; }
-    .card { background:white; padding:30px; border-radius:14px; box-shadow:0 4px 20px rgba(0,0,0,0.08); border-top:5px solid #3b82f6; }
-    .card h2 { color:#1e3a8a; margin-bottom:15px; font-size:1.3rem; }
-    .card ul, .card ol { line-height:2; padding-left:22px; }
-    .submit { margin-top:30px; background:#eff6ff; border-left:5px solid #3b82f6; padding:20px 25px; border-radius:10px; }
-    .nav { display:flex; justify-content:space-between; margin-top:40px; }
-    .nav a { padding:10px 24px; background:#1e3a8a; color:white; text-decoration:none; border-radius:8px; font-weight:600; }
+    body { font-family:'Segoe UI',sans-serif; background:#f8fafc; color:#0f172a; min-height:100vh; }
+    .header {
+      background:#1e3a8a; color:white; padding:24px 40px;
+      display:flex; justify-content:space-between; align-items:center;
+      box-shadow:0 2px 10px rgba(0,0,0,0.15);
+    }
+    .header h1 { font-size:1.5rem; border-left:5px solid #facc15; padding-left:15px; }
+    .badge { background:#facc15; color:#0f172a; padding:6px 16px; border-radius:999px; font-size:0.85rem; font-weight:700; }
+    .container { max-width:1400px; margin:0 auto; padding:30px 40px; }
+    .desc {
+      background:#eff6ff; border-left:5px solid #3b82f6;
+      padding:16px 22px; border-radius:10px; margin-bottom:25px;
+      font-size:1.02rem; line-height:1.6;
+    }
+    .panels { display:grid; grid-template-columns:1fr 1fr; gap:25px; }
+    .panel {
+      background:white; border-radius:12px; overflow:hidden;
+      box-shadow:0 4px 20px rgba(0,0,0,0.08);
+      display:flex; flex-direction:column;
+    }
+    .panel-header {
+      padding:12px 20px; font-weight:700; font-size:0.95rem;
+      display:flex; justify-content:space-between; align-items:center;
+    }
+    .code-header { background:#0f172a; color:#facc15; }
+    .preview-header { background:#10b981; color:white; }
+    pre {
+      background:#0f172a; color:#f1f5f9; padding:25px;
+      font-family:'Fira Code','Consolas',monospace; font-size:0.88rem;
+      line-height:1.7; overflow-x:auto; flex:1;
+      margin:0; white-space:pre;
+    }
+    .preview-body {
+      padding:25px; flex:1; background:#fff; overflow-x:auto;
+      display:flex; align-items:flex-start; justify-content:center;
+      min-height:300px;
+    }
+    .preview-body > * { max-width:100%; }
+    .nav {
+      display:flex; justify-content:space-between; margin-top:30px;
+      padding-top:20px; border-top:1px solid #e2e8f0;
+    }
+    .nav a {
+      padding:10px 24px; background:#1e3a8a; color:white;
+      text-decoration:none; border-radius:8px; font-weight:600;
+      transition:0.2s;
+    }
     .nav a:hover { background:#0f172a; }
+    @media (max-width:900px) {
+      .panels { grid-template-columns:1fr; }
+      .header { flex-direction:column; gap:10px; text-align:center; }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="header"><h1>📝 Tugas Terstruktur</h1><span class="badge">SLIDE 18 / 20</span></div>
-    <div class="grid">
-      <div class="card">
-        <h2>Bagian A — Tabel</h2>
-        <p>Buat <code>data-mahasiswa.html</code> dengan:</p>
-        <ul>
-          <li>Struktur thead/tbody/tfoot</li>
-          <li>Minimal 8 baris data</li>
-          <li>Penggunaan colspan/rowspan</li>
-          <li>CSS terpisah</li>
-        </ul>
+  <div class="header">
+    <h1>Tabel Responsive (Scroll Horizontal)</h1>
+    <span class="badge">SLIDE 18 / 21</span>
+  </div>
+
+  <div class="container">
+    <div class="desc">Bungkus tabel dengan div <code>overflow-x:auto</code> agar bisa di-scroll di layar kecil.</div>
+
+    <div class="panels">
+      <div class="panel">
+        <div class="panel-header code-header">
+          <span>📝 Kode HTML</span>
+          <span style="opacity:0.7; font-size:0.8rem;">copy &amp; paste</span>
+        </div>
+        <pre><div style="overflow-x:auto;">
+  <table border="1" style="min-width:500px;">
+    <tr><th>No</th><th>Nama</th><th>Kelas</th><th>Nilai</th></tr>
+    <tr><td>1</td><td>Andi</td><td>X RPL-1</td><td>85</td></tr>
+    <tr><td>2</td><td>Budi</td><td>X RPL-1</td><td>90</td></tr>
+  </table>
+</div></pre>
       </div>
-      <div class="card">
-        <h2>Bagian B — Analisis</h2>
-        <p>Esai 300 kata:</p>
-        <p style="margin-top:15px; font-style:italic; line-height:1.8;">"Mengapa frameset ditinggalkan dan kapan iframe masih relevan?"</p>
+
+      <div class="panel">
+        <div class="panel-header preview-header">
+          <span>👁️ Preview Live</span>
+          <span style="opacity:0.85; font-size:0.8rem;">hasil render</span>
+        </div>
+        <div class="preview-body">
+<div style="overflow-x:auto; width:100%; border:2px solid #3b82f6; border-radius:8px; padding:5px;">
+  <table border="1" cellpadding="10" style="min-width:500px; border-collapse:collapse;">
+    <tr style="background:#1e3a8a; color:white;">
+      <th>No</th><th>Nama</th><th>Kelas</th><th>Nilai</th>
+    </tr>
+    <tr><td>1</td><td>Andi</td><td>X RPL-1</td><td>85</td></tr>
+    <tr><td>2</td><td>Budi</td><td>X RPL-1</td><td>90</td></tr>
+  </table>
+</div>
+<p style="color:#3b82f6; margin-top:15px; font-size:0.85rem;">← Geser untuk scroll →</p>
+        </div>
       </div>
     </div>
-    <div class="submit"><strong>📦 Pengumpulan:</strong> ZIP (HTML + CSS + PDF esai) — Deadline: [Sesuaikan]</div>
-    <div class="nav"><a href="slide17.html">← Sebelumnya</a><a href="slide19.html">Berikutnya →</a></div>
+
+    <div class="nav">
+      <a href="slide17.html">← Sebelumnya</a>
+      <a href="index.html">🏠 Cover</a>
+      <a href="slide19.html">Berikutnya →</a>
+    </div>
   </div>
 </body>
 </html>

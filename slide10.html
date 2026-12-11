@@ -1,37 +1,110 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Slide 10 - Konsep Frame</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slide 10 - Frameset (Legacy)</title>
   <style>
     * { margin:0; padding:0; box-sizing:border-box; }
-    body { font-family:'Segoe UI',sans-serif; background:#f8fafc; color:#0f172a; padding:50px; }
-    .wrap { max-width:1000px; margin:0 auto; }
-    .header { display:flex; justify-content:space-between; align-items:center; margin-bottom:30px; }
-    h1 { font-size:2.2rem; color:#1e3a8a; border-left:6px solid #facc15; padding-left:18px; }
-    .badge { background:#1e3a8a; color:white; padding:6px 16px; border-radius:999px; font-size:0.85rem; font-weight:600; }
-    blockquote { background:#eff6ff; border-left:6px solid #3b82f6; padding:24px 28px; border-radius:10px; font-size:1.15rem; line-height:1.7; margin:25px 0; }
-    .timeline { list-style:none; padding:0; margin-top:25px; }
-    .timeline li { padding:15px 20px; background:white; border-left:5px solid #3b82f6; margin-bottom:12px; border-radius:6px; box-shadow:0 1px 3px rgba(0,0,0,0.08); }
-    .warn { background:#fef2f2; border-left:5px solid #ef4444; padding:15px 20px; margin-top:25px; border-radius:8px; }
-    .nav { display:flex; justify-content:space-between; margin-top:40px; }
-    .nav a { padding:10px 24px; background:#1e3a8a; color:white; text-decoration:none; border-radius:8px; font-weight:600; }
+    body { font-family:'Segoe UI',sans-serif; background:#f8fafc; color:#0f172a; min-height:100vh; }
+    .header {
+      background:#1e3a8a; color:white; padding:24px 40px;
+      display:flex; justify-content:space-between; align-items:center;
+      box-shadow:0 2px 10px rgba(0,0,0,0.15);
+    }
+    .header h1 { font-size:1.5rem; border-left:5px solid #facc15; padding-left:15px; }
+    .badge { background:#facc15; color:#0f172a; padding:6px 16px; border-radius:999px; font-size:0.85rem; font-weight:700; }
+    .container { max-width:1400px; margin:0 auto; padding:30px 40px; }
+    .desc {
+      background:#eff6ff; border-left:5px solid #3b82f6;
+      padding:16px 22px; border-radius:10px; margin-bottom:25px;
+      font-size:1.02rem; line-height:1.6;
+    }
+    .panels { display:grid; grid-template-columns:1fr 1fr; gap:25px; }
+    .panel {
+      background:white; border-radius:12px; overflow:hidden;
+      box-shadow:0 4px 20px rgba(0,0,0,0.08);
+      display:flex; flex-direction:column;
+    }
+    .panel-header {
+      padding:12px 20px; font-weight:700; font-size:0.95rem;
+      display:flex; justify-content:space-between; align-items:center;
+    }
+    .code-header { background:#0f172a; color:#facc15; }
+    .preview-header { background:#10b981; color:white; }
+    pre {
+      background:#0f172a; color:#f1f5f9; padding:25px;
+      font-family:'Fira Code','Consolas',monospace; font-size:0.88rem;
+      line-height:1.7; overflow-x:auto; flex:1;
+      margin:0; white-space:pre;
+    }
+    .preview-body {
+      padding:25px; flex:1; background:#fff; overflow-x:auto;
+      display:flex; align-items:flex-start; justify-content:center;
+      min-height:300px;
+    }
+    .preview-body > * { max-width:100%; }
+    .nav {
+      display:flex; justify-content:space-between; margin-top:30px;
+      padding-top:20px; border-top:1px solid #e2e8f0;
+    }
+    .nav a {
+      padding:10px 24px; background:#1e3a8a; color:white;
+      text-decoration:none; border-radius:8px; font-weight:600;
+      transition:0.2s;
+    }
     .nav a:hover { background:#0f172a; }
-    code { background:#e2e8f0; padding:2px 6px; border-radius:4px; font-family:'Fira Code',monospace; }
+    @media (max-width:900px) {
+      .panels { grid-template-columns:1fr; }
+      .header { flex-direction:column; gap:10px; text-align:center; }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="header"><h1>Frame: Konsep Historis</h1><span class="badge">SLIDE 10 / 20</span></div>
-    <blockquote><strong>Frame</strong> = mekanisme membagi viewport browser menjadi area independen yang memuat dokumen terpisah.</blockquote>
-    <h2>Timeline</h2>
-    <ul class="timeline">
-      <li><strong>1997</strong> — HTML 4.0 memperkenalkan <code>&lt;frameset&gt;</code></li>
-      <li><strong>2014</strong> — HTML5 <strong>menghapus</strong> dukungan frameset</li>
-      <li><strong>Kini</strong> — Digantikan <code>&lt;iframe&gt;</code> + CSS Layout</li>
-    </ul>
-    <div class="warn">⚠️ Status: <strong>OBSOLETE</strong> — hanya untuk pemahaman historis</div>
-    <div class="nav"><a href="slide09.html">← Sebelumnya</a><a href="slide11.html">Berikutnya →</a></div>
+  <div class="header">
+    <h1>Frameset (Legacy)</h1>
+    <span class="badge">SLIDE 10 / 21</span>
+  </div>
+
+  <div class="container">
+    <div class="desc"><strong>Catatan:</strong> <code>&lt;frameset&gt;</code> sudah <em>obsolete</em> di HTML5. Contoh ini hanya untuk pemahaman historis — <strong>jangan dipakai</strong> di proyek baru.</div>
+
+    <div class="panels">
+      <div class="panel">
+        <div class="panel-header code-header">
+          <span>📝 Kode HTML</span>
+          <span style="opacity:0.7; font-size:0.8rem;">copy &amp; paste</span>
+        </div>
+        <pre><frameset cols="25%,75%">
+  <frame src="menu.html" name="menu">
+  <frame src="konten.html" name="konten">
+</frameset></pre>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header preview-header">
+          <span>👁️ Preview Live</span>
+          <span style="opacity:0.85; font-size:0.8rem;">hasil render</span>
+        </div>
+        <div class="preview-body">
+<div style="border:2px solid #ef4444; border-radius:8px; overflow:hidden; display:flex; width:100%; max-width:500px; height:200px;">
+  <div style="width:25%; background:#1e3a8a; color:white; padding:15px; font-size:0.85rem;">
+    <strong>menu.html</strong><br>(25%)
+  </div>
+  <div style="width:75%; background:#f1f5f9; padding:15px; font-size:0.85rem;">
+    <strong>konten.html</strong><br>(75%)
+  </div>
+</div>
+<p style="color:#ef4444; margin-top:15px; font-weight:600; font-size:0.9rem;">⚠️ Obsolete di HTML5</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav">
+      <a href="slide09.html">← Sebelumnya</a>
+      <a href="index.html">🏠 Cover</a>
+      <a href="slide11.html">Berikutnya →</a>
+    </div>
   </div>
 </body>
 </html>

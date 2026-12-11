@@ -1,60 +1,127 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Slide 20 - Penutup</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slide 20 - Tabel Zebra Stripe</title>
   <style>
     * { margin:0; padding:0; box-sizing:border-box; }
-    body {
-      font-family:'Segoe UI',sans-serif;
-      background:linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-      color:white; min-height:100vh; padding:60px 40px;
-      display:flex; align-items:center; justify-content:center;
+    body { font-family:'Segoe UI',sans-serif; background:#f8fafc; color:#0f172a; min-height:100vh; }
+    .header {
+      background:#1e3a8a; color:white; padding:24px 40px;
+      display:flex; justify-content:space-between; align-items:center;
+      box-shadow:0 2px 10px rgba(0,0,0,0.15);
     }
-    .wrap { max-width:1000px; width:100%; text-align:center; }
-    .badge { display:inline-block; background:#facc15; color:#0f172a; padding:8px 20px; border-radius:999px; font-weight:700; font-size:0.9rem; margin-bottom:25px; }
-    h1 { font-size:2.8rem; margin-bottom:15px; background:linear-gradient(90deg,#facc15,#fbbf24); -webkit-background-clip:text; -webkit-text-fill-color:transparent; font-weight:800; }
-    h2 { font-size:1.4rem; font-weight:400; opacity:0.9; margin-bottom:40px; }
-    .summary { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-bottom:40px; }
-    .item { background:rgba(255,255,255,0.08); padding:25px 20px; border-radius:14px; border:1px solid rgba(255,255,255,0.15); }
-    .item h3 { color:#facc15; margin-bottom:10px; }
-    .item p { opacity:0.85; line-height:1.6; font-size:0.95rem; }
-    .refs { background:rgba(255,255,255,0.05); border-radius:12px; padding:25px; text-align:left; border:1px solid rgba(255,255,255,0.1); margin-bottom:30px; }
-    .refs h3 { color:#facc15; margin-bottom:15px; }
-    .refs ul { list-style:none; line-height:2; opacity:0.9; }
-    .thanks { font-size:2rem; font-weight:800; color:#facc15; margin-top:20px; }
-    .nav { display:flex; justify-content:center; gap:15px; margin-top:30px; }
-    .nav a { padding:12px 30px; background:#facc15; color:#0f172a; text-decoration:none; border-radius:8px; font-weight:700; transition:0.3s; }
-    .nav a:hover { background:#fbbf24; transform:translateY(-2px); }
+    .header h1 { font-size:1.5rem; border-left:5px solid #facc15; padding-left:15px; }
+    .badge { background:#facc15; color:#0f172a; padding:6px 16px; border-radius:999px; font-size:0.85rem; font-weight:700; }
+    .container { max-width:1400px; margin:0 auto; padding:30px 40px; }
+    .desc {
+      background:#eff6ff; border-left:5px solid #3b82f6;
+      padding:16px 22px; border-radius:10px; margin-bottom:25px;
+      font-size:1.02rem; line-height:1.6;
+    }
+    .panels { display:grid; grid-template-columns:1fr 1fr; gap:25px; }
+    .panel {
+      background:white; border-radius:12px; overflow:hidden;
+      box-shadow:0 4px 20px rgba(0,0,0,0.08);
+      display:flex; flex-direction:column;
+    }
+    .panel-header {
+      padding:12px 20px; font-weight:700; font-size:0.95rem;
+      display:flex; justify-content:space-between; align-items:center;
+    }
+    .code-header { background:#0f172a; color:#facc15; }
+    .preview-header { background:#10b981; color:white; }
+    pre {
+      background:#0f172a; color:#f1f5f9; padding:25px;
+      font-family:'Fira Code','Consolas',monospace; font-size:0.88rem;
+      line-height:1.7; overflow-x:auto; flex:1;
+      margin:0; white-space:pre;
+    }
+    .preview-body {
+      padding:25px; flex:1; background:#fff; overflow-x:auto;
+      display:flex; align-items:flex-start; justify-content:center;
+      min-height:300px;
+    }
+    .preview-body > * { max-width:100%; }
+    .nav {
+      display:flex; justify-content:space-between; margin-top:30px;
+      padding-top:20px; border-top:1px solid #e2e8f0;
+    }
+    .nav a {
+      padding:10px 24px; background:#1e3a8a; color:white;
+      text-decoration:none; border-radius:8px; font-weight:600;
+      transition:0.2s;
+    }
+    .nav a:hover { background:#0f172a; }
+    @media (max-width:900px) {
+      .panels { grid-template-columns:1fr; }
+      .header { flex-direction:column; gap:10px; text-align:center; }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <span class="badge">SLIDE 20 / 20 · SELESAI</span>
-    <h1>Kesimpulan &amp; Referensi</h1>
-    <h2>Rangkuman Materi Tabel &amp; Frame HTML</h2>
+  <div class="header">
+    <h1>Tabel Zebra Stripe</h1>
+    <span class="badge">SLIDE 20 / 21</span>
+  </div>
 
-    <div class="summary">
-      <div class="item"><h3>Tabel</h3><p>Data tabular, struktur semantik</p></div>
-      <div class="item"><h3>Frameset</h3><p>Obsolete, hindari penggunaannya</p></div>
-      <div class="item"><h3>Iframe</h3><p>Embedding terkontrol dengan sandbox</p></div>
+  <div class="container">
+    <div class="desc">Baris genap berwarna beda dengan <code>:nth-child(even)</code>. Meningkatkan keterbacaan data banyak.</div>
+
+    <div class="panels">
+      <div class="panel">
+        <div class="panel-header code-header">
+          <span>📝 Kode HTML</span>
+          <span style="opacity:0.7; font-size:0.8rem;">copy &amp; paste</span>
+        </div>
+        <pre><style>
+table { border-collapse: collapse; width: 100%; }
+th, td { padding: 12px; border: 1px solid #ddd; }
+tbody tr:nth-child(odd) { background: #f8fafc; }
+tbody tr:nth-child(even) { background: #e0e7ff; }
+</style>
+<table>
+  <thead><tr><th>No</th><th>Nama</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Andi</td></tr>
+    <tr><td>2</td><td>Budi</td></tr>
+    <tr><td>3</td><td>Citra</td></tr>
+    <tr><td>4</td><td>Dewi</td></tr>
+  </tbody>
+</table></pre>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header preview-header">
+          <span>👁️ Preview Live</span>
+          <span style="opacity:0.85; font-size:0.8rem;">hasil render</span>
+        </div>
+        <div class="preview-body">
+<style>
+.demo-zebra { border-collapse: collapse; width: 100%; }
+.demo-zebra th, .demo-zebra td { padding: 12px; border: 1px solid #ddd; }
+.demo-zebra thead { background: #1e3a8a; color: white; }
+.demo-zebra tbody tr:nth-child(odd) { background: #f8fafc; }
+.demo-zebra tbody tr:nth-child(even) { background: #e0e7ff; }
+</style>
+<table class="demo-zebra">
+  <thead><tr><th>No</th><th>Nama</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Andi</td></tr>
+    <tr><td>2</td><td>Budi</td></tr>
+    <tr><td>3</td><td>Citra</td></tr>
+    <tr><td>4</td><td>Dewi</td></tr>
+  </tbody>
+</table>
+        </div>
+      </div>
     </div>
-
-    <div class="refs">
-      <h3>📚 Referensi</h3>
-      <ul>
-        <li>• MDN Web Docs — HTML Tables &amp; Iframe</li>
-        <li>• W3C HTML5 Specification</li>
-        <li>• WCAG 2.1 — Accessibility Guidelines</li>
-        <li>• web.dev — Modern Best Practices</li>
-      </ul>
-    </div>
-
-    <p class="thanks">Terima Kasih 🎓</p>
 
     <div class="nav">
       <a href="slide19.html">← Sebelumnya</a>
-      <a href="index.html">🏠 Kembali ke Cover</a>
+      <a href="index.html">🏠 Cover</a>
+      <a href="slide21.html">Berikutnya →</a>
     </div>
   </div>
 </body>
