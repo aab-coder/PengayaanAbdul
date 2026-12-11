@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slide 11 - Frameset</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Segoe UI',sans-serif; background:#f8fafc; color:#0f172a; padding:50px; }
+    .wrap { max-width:1000px; margin:0 auto; }
+    .header { display:flex; justify-content:space-between; align-items:center; margin-bottom:30px; }
+    h1 { font-size:2.2rem; color:#1e3a8a; border-left:6px solid #facc15; padding-left:18px; }
+    .badge { background:#1e3a8a; color:white; padding:6px 16px; border-radius:999px; font-size:0.85rem; font-weight:600; }
+    pre { background:#0f172a; color:#f1f5f9; padding:25px; border-radius:12px; font-family:'Fira Code',monospace; font-size:0.95rem; line-height:1.7; }
+    table { width:100%; border-collapse:collapse; margin-top:25px; }
+    th,td { padding:12px 20px; border:1px solid #cbd5e1; text-align:left; }
+    th { background:#1e3a8a; color:white; }
+    code { background:#e2e8f0; padding:2px 6px; border-radius:4px; font-family:'Fira Code',monospace; }
+    .warn { background:#fef2f2; border-left:5px solid #ef4444; padding:15px 20px; margin-top:20px; border-radius:8px; }
+    .nav { display:flex; justify-content:space-between; margin-top:40px; }
+    .nav a { padding:10px 24px; background:#1e3a8a; color:white; text-decoration:none; border-radius:8px; font-weight:600; }
+    .nav a:hover { background:#0f172a; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header"><h1>Frameset (Legacy)</h1><span class="badge">SLIDE 11 / 20</span></div>
+    <pre>
+&lt;frameset cols="25%,75%"&gt;
+  &lt;frame src="menu.html" name="menu"&gt;
+  &lt;frame src="konten.html" name="konten"&gt;
+&lt;/frameset&gt;
+    </pre>
+    <table>
+      <thead><tr><th>Atribut</th><th>Fungsi</th></tr></thead>
+      <tbody>
+        <tr><td><code>cols</code></td><td>Pembagian vertikal</td></tr>
+        <tr><td><code>rows</code></td><td>Pembagian horizontal</td></tr>
+        <tr><td><code>src</code></td><td>Sumber dokumen</td></tr>
+        <tr><td><code>name</code></td><td>Target navigasi</td></tr>
+      </tbody>
+    </table>
+    <div class="warn">❌ <strong>Tidak valid di HTML5</strong></div>
+    <div class="nav"><a href="slide10.html">← Sebelumnya</a><a href="slide12.html">Berikutnya →</a></div>
+  </div>
+</body>
+</html>

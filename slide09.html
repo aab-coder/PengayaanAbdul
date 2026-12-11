@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slide 9 - Best Practice</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Segoe UI',sans-serif; background:#f8fafc; color:#0f172a; padding:50px; }
+    .wrap { max-width:1000px; margin:0 auto; }
+    .header { display:flex; justify-content:space-between; align-items:center; margin-bottom:30px; }
+    h1 { font-size:2.2rem; color:#1e3a8a; border-left:6px solid #facc15; padding-left:18px; }
+    .badge { background:#1e3a8a; color:white; padding:6px 16px; border-radius:999px; font-size:0.85rem; font-weight:600; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:25px; margin-top:20px; }
+    .box { padding:25px 30px; border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.08); }
+    .do { background:#dcfce7; border-left:6px solid #10b981; }
+    .dont { background:#fee2e2; border-left:6px solid #ef4444; }
+    .box h2 { margin-bottom:15px; font-size:1.3rem; }
+    ul { list-style:none; line-height:2.2; }
+    .note { margin-top:30px; font-style:italic; background:white; padding:15px 20px; border-radius:8px; border-left:4px solid #3b82f6; }
+    .nav { display:flex; justify-content:space-between; margin-top:40px; }
+    .nav a { padding:10px 24px; background:#1e3a8a; color:white; text-decoration:none; border-radius:8px; font-weight:600; }
+    .nav a:hover { background:#0f172a; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header"><h1>Praktik Terbaik Tabel</h1><span class="badge">SLIDE 9 / 20</span></div>
+    <div class="grid">
+      <div class="box do"><h2>✅ Lakukan</h2><ul><li>Data tabular</li><li>thead / tbody / tfoot</li><li>scope untuk aksesibilitas</li><li>CSS eksternal</li><li>caption informatif</li></ul></div>
+      <div class="box dont"><h2>❌ Hindari</h2><ul><li>Layout halaman</li><li>Tabel tanpa struktur</li><li>Atribut presentasional</li><li>Inline styling</li><li>Tabel tanpa konteks</li></ul></div>
+    </div>
+    <div class="note"><strong>Prinsip:</strong> Semantic HTML first, styling second.</div>
+    <div class="nav"><a href="slide08.html">← Sebelumnya</a><a href="slide10.html">Berikutnya →</a></div>
+  </div>
+</body>
+</html>
