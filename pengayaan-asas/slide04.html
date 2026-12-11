@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slide 4 - Anatomi Tabel</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Segoe UI',sans-serif; background:#f8fafc; color:#0f172a; padding:50px; }
+    .wrap { max-width:1000px; margin:0 auto; }
+    .header { display:flex; justify-content:space-between; align-items:center; margin-bottom:30px; }
+    h1 { font-size:2.2rem; color:#1e3a8a; border-left:6px solid #facc15; padding-left:18px; }
+    .badge { background:#1e3a8a; color:white; padding:6px 16px; border-radius:999px; font-size:0.85rem; font-weight:600; }
+    pre { background:#0f172a; color:#f1f5f9; padding:30px; border-radius:12px; font-family:'Fira Code',Consolas,monospace; font-size:1rem; line-height:1.9; overflow-x:auto; box-shadow:0 10px 30px rgba(0,0,0,0.2); }
+    .note { background:#eff6ff; border-left:5px solid #3b82f6; padding:18px 22px; border-radius:8px; margin-top:25px; font-size:1.05rem; }
+    .nav { display:flex; justify-content:space-between; margin-top:40px; }
+    .nav a { padding:10px 24px; background:#1e3a8a; color:white; text-decoration:none; border-radius:8px; font-weight:600; }
+    .nav a:hover { background:#0f172a; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header"><h1>Anatomi Semantik Tabel</h1><span class="badge">SLIDE 4 / 20</span></div>
+    <pre>
+&lt;table&gt;
+ ├── &lt;caption&gt;    → judul tabel
+ ├── &lt;thead&gt;      → grup header
+ │    └── &lt;tr&gt; → &lt;th&gt;
+ ├── &lt;tbody&gt;      → grup data
+ │    └── &lt;tr&gt; → &lt;td&gt;
+ └── &lt;tfoot&gt;      → grup footer
+      └── &lt;tr&gt; → &lt;td&gt;
+    </pre>
+    <div class="note"><strong>Prinsip:</strong> struktur jelas = aksesibilitas + maintainability.</div>
+    <div class="nav"><a href="slide03.html">← Sebelumnya</a><a href="slide05.html">Berikutnya →</a></div>
+  </div>
+</body>
+</html>

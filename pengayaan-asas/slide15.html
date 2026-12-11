@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slide 15 - Penggunaan Iframe</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Segoe UI',sans-serif; background:#f8fafc; color:#0f172a; padding:50px; }
+    .wrap { max-width:1000px; margin:0 auto; }
+    .header { display:flex; justify-content:space-between; align-items:center; margin-bottom:30px; }
+    h1 { font-size:2.2rem; color:#1e3a8a; border-left:6px solid #facc15; padding-left:18px; }
+    .badge { background:#1e3a8a; color:white; padding:6px 16px; border-radius:999px; font-size:0.85rem; font-weight:600; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:25px; margin-top:20px; }
+    .box { padding:25px 30px; border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.08); }
+    .good { background:#dcfce7; border-left:6px solid #10b981; }
+    .bad { background:#fee2e2; border-left:6px solid #ef4444; }
+    .box h2 { margin-bottom:15px; font-size:1.3rem; }
+    ol,ul { line-height:2.2; padding-left:22px; }
+    .nav { display:flex; justify-content:space-between; margin-top:40px; }
+    .nav a { padding:10px 24px; background:#1e3a8a; color:white; text-decoration:none; border-radius:8px; font-weight:600; }
+    .nav a:hover { background:#0f172a; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header"><h1>Penggunaan Iframe yang Tepat</h1><span class="badge">SLIDE 15 / 20</span></div>
+    <div class="grid">
+      <div class="box good">
+        <h2>✅ Legitimasi</h2>
+        <ol>
+          <li>🎬 Embed video (YouTube)</li>
+          <li>🗺️ Integrasi peta (Maps)</li>
+          <li>💳 Widget pembayaran</li>
+          <li>📄 Preview dokumen PDF</li>
+          <li>🔒 Isolasi konten</li>
+        </ol>
+      </div>
+      <div class="box bad">
+        <h2>❌ Anti-pattern</h2>
+        <ul>
+          <li>Layout halaman</li>
+          <li>Navigasi utama</li>
+          <li>Pengganti komponen</li>
+        </ul>
+      </div>
+    </div>
+    <div class="nav"><a href="slide14.html">← Sebelumnya</a><a href="slide16.html">Berikutnya →</a></div>
+  </div>
+</body>
+</html>
